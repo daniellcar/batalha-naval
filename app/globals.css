@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(48, 145, 255, 0.18), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(26, 66, 143, 0.45), transparent 55%),
+    linear-gradient(180deg, #06122e 0%, #050b1f 50%, #02060f 100%);
+  color: #e8eefc;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(48, 145, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(48, 145, 255, 0);
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+@keyframes water-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.water-cell {
+  background: linear-gradient(
+    120deg,
+    rgba(26, 66, 143, 0.55) 0%,
+    rgba(48, 145, 255, 0.35) 35%,
+    rgba(26, 66, 143, 0.55) 70%
+  );
+  background-size: 200% 100%;
+  animation: water-shine 6s linear infinite;
+}
+
+.cell {
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.cell:hover.targetable {
+  transform: scale(1.06);
+}
